@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Racik Kombinasi 3D Manual</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            margin: 0;
+        }
+        .container-rumus {
+            background: #ffffff;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+        h3 {
+            text-align: center;
+            color: #222222;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .deskripsi {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .grid-kotak {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .box-input-output {
+            display: flex;
+            flex-direction: column;
+        }
+        .box-input-output label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #222222;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .box-input-output input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 2px;
+            outline: none;
+            background: #ffffff;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .box-input-output input:focus {
+            border-color: #222222;
+        }
+        .box-input-output input[readonly] {
+            background: #f9f9f9;
+            color: #222222;
+            border-color: #eee;
+        }
+        .grid-tombol {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        .btn-pola {
+            width: 100%;
+            padding: 10px;
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid #222222;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            text-align: left;
+            padding-left: 15px;
+        }
+        .btn-pola:hover {
+            background-color: #222222;
+            color: #ffffff;
+        }
+        .box-hasil-grup {
+            margin-top: 15px;
+            display: none; 
+        }
+        .section-hasil {
+            background: #fdfdfd;
+            border-left: 4px solid #222222; 
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-top: 1px solid #eee;
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .info-judul {
+            font-size: 12px;
+            font-weight: bold;
+            color: #222222; 
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .hasil-variasi {
+            font-size: 13px;
+            color: #333;
+            word-break: break-all;
+            font-family: monospace, sans-serif;
+            line-height: 1.6;
+            background: #ffffff;
+            padding: 8px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            max-height: 120px;
+            overflow-y: auto;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .btn-salin {
+            width: 100%;
+            padding: 6px;
+            background-color: #222222;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s ease;
+            text-align: center;
+        }
+        .btn-salin:hover {
+            background-color: #444444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-rumus">
+    <h3>Sistem Racik Kombinasi 3D Manual</h3>
+    <div class="deskripsi">Ketik angka di kotak kiri untuk melihat sisa angka langsung, lalu klik salah satu tombol rumus di bawah untuk memproses pola.</div>
+    
+    <div class="grid-kotak">
+        <div class="box-input-output">
+            <label for="inputKiri">KIRI (Input)</label>
+            <input type="text" id="inputKiri" placeholder="Contoh: 6678" oninput="prosesSemuaOtomatis()" autocomplete="off">
+        </div>
+        <div class="box-input-output">
+            <label for="outputKanan">KANAN (Sisa)</label>
+            <input type="text" id="outputKanan" readonly placeholder="0123459">
+        </div>
+    </div>
+
+    <div class="grid-tombol">
+        <button class="btn-pola" onclick="prosesPola3D('kananNormal')">➡️ 3D KANAN SEMUA (Tanpa Kembar)</button>
+        <button class="btn-pola" onclick="prosesPola3D('kananTwin')">➡️ 3D KANAN ADA KEMBAR (Twin)</button>
+        <button class="btn-pola" onclick="prosesPola3D('kananTriple')">➡️ 3D KANAN KEMBAR SEMUA (Triple)</button>
+        <button class="btn-pola" onclick="prosesPola3D('kiriNormal')">➡️ 3D KIRI SEMUA (Tanpa Kembar)</button>
+        <button class="btn-pola" onclick="prosesPola3D('kiriTwin')">➡️ 3D KIRI ADA KEMBAR (Twin)</button>
+        <button class="btn-pola" onclick="prosesPola3D('kiriTriple')">➡️ 3D KIRI KEMBAR SEMUA (Triple)</button>
+    </div>
+
+    <div class="box-hasil-grup" id="areaHasilUtama">
+        <div class="section-hasil">
+            <div class="info-judul" id="judulPolaTunggal">Hasil Kombinasi:</div>
+            <div class="hasil-variasi" id="hasilPolaTunggal">--</div>
+            <button class="btn-salin" onclick="salinTeks('hasilPolaTunggal', this)">Salin Hasil Teks</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+function prosesSemuaOtomatis() {
+    var inputEl = document.getElementById('inputKiri');
+    var inputVal = inputEl.value;
+    
+    inputVal = inputVal.replace(/[^0-9]/g, '');
+    if (inputVal.length > 4) {
+        inputVal = inputVal.substring(0, 4);
+    }
+    inputEl.value = inputVal;
+
+    if (inputVal === "") {
+        document.getElementById('outputKanan').value = "";
+        document.getElementById('areaHasilUtama').style.display = 'none';
+        return;
+    }
+
+    var unikKiri = [];
+    for (var k = 0; k < inputVal.length; k++) {
+        var charKiri = inputVal.charAt(k);
+        if (unikKiri.indexOf(charKiri) === -1) {
+            unikKiri.push(charKiri);
+        }
+    }
+
+    var teksKanan = "";
+    for (var i = 0; i <= 9; i++) {
+        var digitStr = i.toString();
+        if (unikKiri.indexOf(digitStr) === -1) {
+            teksKanan += digitStr;
+        }
+    }
+    
+    document.getElementById('outputKanan').value = teksKanan;
+    document.getElementById('areaHasilUtama').style.display = 'none';
+}
+
+function prosesPola3D(jenisPola) {
+    var inputVal = document.getElementById('inputKiri').value;
+    var kananVal = document.getElementById('outputKanan').value;
+
+    if (inputVal === "" || kananVal === "") return;
+
+    var arrayKiri = inputVal.split('');
+    var arrayKanan = kananVal.split('');
+    
+    var unikKiri = [];
+    for (var k = 0; k < arrayKiri.length; k++) {
+        if (unikKiri.indexOf(arrayKiri[k]) === -1) unikKiri.push(arrayKiri[k]);
+    }
+
+    var hasilKombinasi = [];
+    var judulTeks = "";
+
+    if (jenisPola === 'kananNormal' || jenisPola === 'kananTwin' || jenisPola === 'kananTriple') {
+        for (var a = 0; a < arrayKanan.length; a++) {
+            for (var b = 0; b < arrayKanan.length; b++) {
+                for (var c = 0; c < arrayKanan.length; c++) {
+                    var setKanan = arrayKanan[a] + arrayKanan[b] + arrayKanan[c];
+                    
+                    if (jenisPola === 'kananTriple' && a === b && b === c) {
+                        hasilKombinasi.push(setKanan);
+                    } else if (jenisPola === 'kananTwin' && (a === b || b === c || a === c) && !(a === b && b === c)) {
+                        hasilKombinasi.push(setKanan);
+                    } else if (jenisPola === 'kananNormal' && a !== b && b !== c && a !== c) {
+                        hasilKombinasi.push(setKanan);
+                    }
+                }
+            }
+        }
+        if(jenisPola === 'kananNormal') judulTeks = "1. 3D KANAN SEMUA (Tanpa Kembar)";
+        if(jenisPola === 'kananTwin') judulTeks = "2. 3D KANAN ADA KEMBAR (Twin)";
+        if(jenisPola === 'kananTriple') judulTeks = "3. 3D KANAN KEMBAR SEMUA (Triple)";
+    }
+
+    if (jenisPola === 'kiriNormal' || jenisPola === 'kiriTwin' || jenisPola === 'kiriTriple') {
+        for (var d = 0; d < unikKiri.length; d++) {
+            for (var e = 0; e < unikKiri.length; e++) {
+                for (var f = 0; f < unikKiri.length; f++) {
+                    var setKiri = unikKiri[d] + unikKiri[e] + unikKiri[f];
+                    
+                    if (jenisPola === 'kiriTriple' && d === e && e === f) {
+                        hasilKombinasi.push(setKiri);
+                    } else if (jenisPola === 'kiriTwin' && (d === e || e === f || d === f) && !(d === e && e === f)) {
+                        hasilKombinasi.push(setKiri);
+                    } else if (jenisPola === 'kiriNormal' && d !== e && e !== f && d !== f) {
+                        hasilKombinasi.push(setKiri);
+                    }
+                }
+            }
+        }
+        if(jenisPola === 'kiriNormal') judulTeks = "4. 3D KIRI SEMUA (Tanpa Kembar)";
+        if(jenisPola === 'kiriTwin') judulTeks = "5. 3D KIRI ADA KEMBAR (Twin)";
+        if(jenisPola === 'kiriTriple') judulTeks = "6. 3D KIRI KEMBAR SEMUA (Triple)";
+    }
+
+    document.getElementById('judulPolaTunggal').innerText = judulTeks + " (" + hasilKombinasi.length + " LN) :";
+    document.getElementById('hasilPolaTunggal').innerText = hasilKombinasi.length > 0 ? hasilKombinasi.join('*') : '--';
+    document.getElementById('areaHasilUtama').style.display = 'block';
+}
+
+function salinTeks(idElemen, tombol) {
+    var teksHasil = document.getElementById(idElemen).innerText;
+    if (teksHasil === "--" || teksHasil === "") return;
+
+    var tempTextArea = document.createElement("textarea");
+    tempTextArea.value = teksHasil;
+    document.body.appendChild(tempTextArea);
+    tempTextArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempTextArea);
+
+    var teksAsli = tombol.innerText;
+    tombol.innerText = "BERHASIL DISALIN!";
+    tombol.style.backgroundColor = "#2ecc71";
+    setTimeout(function() {
+        tombol.innerText = teksAsli;
+        tombol.style.backgroundColor = "#222222";
+    }, 1500);
+}
+</script>
+</body>
+</html>
